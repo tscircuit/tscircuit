@@ -92,7 +92,7 @@
     "circuit-json-to-pnp-csv": "^0.0.20",
     "circuit-json-to-simple-3d": "^0.0.9",
     "circuit-json-to-spice": "^0.0.52",
-    "circuit-to-svg": "^0.0.463",
+    "circuit-to-svg": "^0.0.472",
     "comlink": "^4.4.2",
     "connectivity-map": "^1.0.1",
     "css-select": "5.1.0",
