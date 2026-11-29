@@ -81,10 +81,23 @@ const currentDeps: any = {
 }
 const depsToUpdate: any = {}
 
+// The CLI and browser ship these directly. Core also pins them for its own tests.
+const schematicPackages = new Set([
+  "kicad-to-circuit-json",
+  "circuit-json",
+  "@tscircuit/circuit-json-util",
+  "circuit-to-svg",
+])
+
 let modifiedDeps = false
 // Update dependencies to match core
 for (const [packageName, currentVersion] of Object.entries(currentDeps)) {
   if (packageName in coreDeps && coreDeps[packageName] !== currentVersion) {
+    if (schematicPackages.has(packageName)) {
+      const corePin = coreDeps[packageName].replace(/^[~^]/, "")
+      const currentPin = String(currentVersion).replace(/^[~^]/, "")
+      if (Bun.semver.satisfies(corePin, `<${currentPin}`)) continue
+    }
     console.log(
       `Updating ${packageName} from ${currentVersion} to ${coreDeps[packageName]}`,
     )
