@@ -118,15 +118,18 @@ if (missingDeps.length > 0) {
 }
 
 if (modifiedDeps) {
-  // Use regex to replace the dependencies in the package.json
   const packageJsonPath = join(import.meta.dirname, "../package.json")
-  let packageJson = await Bun.file(packageJsonPath).text()
+  const manifest: {
+    dependencies?: Record<string, string>
+    devDependencies?: Record<string, string>
+  } = JSON.parse(await Bun.file(packageJsonPath).text())
   for (const [packageName, version] of Object.entries(depsToUpdate)) {
-    const pattern = `"${packageName}":\\s*"${currentDeps[packageName].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"(,)?`
-    packageJson = packageJson.replace(
-      new RegExp(pattern),
-      `"${packageName}": "${version}"$1`,
-    )
+    if (manifest.dependencies && packageName in manifest.dependencies) {
+      manifest.dependencies[packageName] = String(version)
+    }
+    if (manifest.devDependencies && packageName in manifest.devDependencies) {
+      manifest.devDependencies[packageName] = String(version)
+    }
   }
-  await Bun.write(packageJsonPath, packageJson)
+  await Bun.write(packageJsonPath, `${JSON.stringify(manifest, null, 2)}\n`)
 }
