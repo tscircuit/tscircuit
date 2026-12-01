@@ -84,6 +84,8 @@ const depsToUpdate: any = {}
 // The CLI and browser ship these directly. Core also pins them for its own tests.
 const schematicPackages = new Set([
   "kicad-to-circuit-json",
+  // The KiCad converter imports its parser at run time, so they move together.
+  "kicadts",
   "circuit-json",
   "@tscircuit/circuit-json-util",
   "circuit-to-svg",

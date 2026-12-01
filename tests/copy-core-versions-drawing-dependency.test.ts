@@ -20,6 +20,7 @@ test("core's bundled and CLI-only tools do not block synchronization of shared r
         dependencies: {
           "circuit-json": "^0.0.532",
           "kicad-to-circuit-json": "^0.0.155",
+          kicadts: "^0.0.64",
           "@tscircuit/circuit-json-util": "^0.0.137",
           "circuit-to-svg": "^0.0.473",
           "@tscircuit/manifold-2d": "^0.0.6",
@@ -31,6 +32,7 @@ test("core's bundled and CLI-only tools do not block synchronization of shared r
       dependencies: { "circuit-json": "^0.0.534" },
       devDependencies: {
         "kicad-to-circuit-json": "^0.0.154",
+        kicadts: "^0.0.53",
         "@tscircuit/circuit-json-util": "^0.0.135",
         "circuit-to-svg": "^0.0.474",
         "compute-differential-pair-phase-skew":
@@ -83,6 +85,7 @@ test("core's bundled and CLI-only tools do not block synchronization of shared r
     expect(updated.dependencies).toEqual({
       "circuit-json": "^0.0.534",
       "kicad-to-circuit-json": "^0.0.155",
+      kicadts: "^0.0.64",
       "@tscircuit/circuit-json-util": "^0.0.137",
       "circuit-to-svg": "^0.0.474",
       "@tscircuit/manifold-2d": "^0.0.8",
