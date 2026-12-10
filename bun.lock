@@ -17,7 +17,7 @@
         "@tscircuit/capacity-autorouter": "0.0.1171",
         "@tscircuit/checks": "^0.0.285",
         "@tscircuit/circuit-json-util": "^0.0.137",
-        "@tscircuit/cli": "^0.1.2500",
+        "@tscircuit/cli": "^0.1.2501",
         "@tscircuit/copper-pour-solver": "^0.0.74",
         "@tscircuit/core": "^0.0.2516",
         "@tscircuit/create-fdm-enclosure": "0.0.6",
@@ -286,7 +286,7 @@
 
     "@tscircuit/circuit-json-util": ["@tscircuit/circuit-json-util@0.0.137", "", { "dependencies": { "@flatten-js/core": "^1.6.14", "parsel-js": "^1.1.2" }, "peerDependencies": { "circuit-json": ">=0.0.564", "transformation-matrix": "*", "zod": "3" } }, "sha512-6mhYeQGsvdW9/NQPGElBTo9gyKJOV11R68Gj2X30FQQnjiL0D+/8zbEop6Qj/SPudp7Y8cy7jPRHipScyO7yRQ=="],
 
-    "@tscircuit/cli": ["@tscircuit/cli@0.1.2500", "", { "dependencies": { "typescript": "~5.9.3" }, "peerDependencies": { "tscircuit": "*" }, "bin": { "tscircuit-cli": "cli/entrypoint.js" } }, "sha512-qHiIDn6DZZpvzwXIUTcKlW+b5wOSyoIxeaB3+oSTGjJ3B8isqSyJ8q8EUk8lycmrw4RUf6JA/hRyJj2Rc1HhLg=="],
+    "@tscircuit/cli": ["@tscircuit/cli@0.1.2501", "", { "dependencies": { "typescript": "~5.9.3" }, "peerDependencies": { "tscircuit": "*" }, "bin": { "tscircuit-cli": "cli/entrypoint.js" } }, "sha512-/cxXGOv9WVvr3Ty+++m9Asmoj8TF6L0Ut9kS5/gtV+VfYFuyCcBxeImjyI/EgCiB/5Ajx5YWZyyoqWmrHTs18w=="],
 
     "@tscircuit/copper-pour-solver": ["@tscircuit/copper-pour-solver@0.0.74", "", { "dependencies": { "@tscircuit/manifold-2d": "^0.0.6" }, "peerDependencies": { "typescript": "^5" } }, "sha512-l3wm8fqaoSkRLJ6/Ugrg6BmG+oKl0OoR6isxHyz/trQK6FWJ6LouZGZOOeGLvQX37A7sWz2LflwzIwO4DgWquQ=="],
 

@@ -57,7 +57,7 @@
     "@tscircuit/capacity-autorouter": "0.0.1171",
     "@tscircuit/checks": "^0.0.285",
     "@tscircuit/circuit-json-util": "^0.0.137",
-    "@tscircuit/cli": "^0.1.2500",
+    "@tscircuit/cli": "^0.1.2501",
     "@tscircuit/copper-pour-solver": "^0.0.74",
     "@tscircuit/core": "^0.0.2516",
     "@tscircuit/create-fdm-enclosure": "0.0.6",
