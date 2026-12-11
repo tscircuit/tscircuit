@@ -3,7 +3,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
-  "version": "0.0.3338",
+  "version": "0.0.3339",
   "license": "MIT",
   "repository": {
     "type": "git",
