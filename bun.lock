@@ -45,7 +45,7 @@
         "calculate-cell-boundaries": "^0.0.25",
         "calculate-elbow": "^0.0.12",
         "calculate-packing": "^0.0.90",
-        "circuit-json": "0.0.569",
+        "circuit-json": "0.0.570",
         "circuit-json-to-bpc": "^0.0.13",
         "circuit-json-to-connectivity-map": "0.0.38",
         "circuit-json-to-gltf": "^0.0.169",
@@ -390,7 +390,7 @@
 
     "chokidar": ["chokidar@4.0.3", "", { "dependencies": { "readdirp": "^4.0.1" } }, "sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA=="],
 
-    "circuit-json": ["circuit-json@0.0.569", "", { "peerDependencies": { "format-si-unit": "*" } }, "sha512-mcvY2YgQguTCBPOmuVqgLvHbQIyefYai3txxzzLnxY4QlYuCb2rt8JXMOivPzifEnuWYs93+XkasHy0M+IqRkw=="],
+    "circuit-json": ["circuit-json@0.0.570", "", { "peerDependencies": { "format-si-unit": "*" } }, "sha512-o4G0vJc7qbRw0J3fb/HJWoLhpuH/Z5c1ysmXVPvTd7T74zFfp3jGhK+FIavsK1mpYx3obEmOnditbgh4jAR1Gw=="],
 
     "circuit-json-to-bpc": ["circuit-json-to-bpc@0.0.13", "", { "peerDependencies": { "bpc-graph": "*", "circuit-json": "*", "typescript": "^5" } }, "sha512-3wSMtPa6tJkiBQN4tsm7f0Mb7Wp90X2c8dNbULoDVE4mGGoFqP1DXqBlyvvZZl+4SjqznzQQ0EioLe2SCQTOcg=="],
 
