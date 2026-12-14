@@ -55,7 +55,7 @@
     "@tscircuit/circuit-json-util": "https://pkg.pr.new/@tscircuit/circuit-json-util@0d4d410e21a3138dcffbead4adaec5335ebe966d",
     "@tscircuit/cli": "^0.1.2507",
     "@tscircuit/copper-pour-solver": "^0.0.74",
-    "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@97cb055140441ad6591fda4030965b9eb8a371cd",
+    "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@3fc33817475856c12c07d11d213f33642c41844f",
     "@tscircuit/create-fdm-enclosure": "0.0.6",
     "@tscircuit/eval": "^0.0.1896",
     "@tscircuit/fanout-solver": "0.0.108",
@@ -124,6 +124,6 @@
     "@tscircuit/circuit-json-util": "https://pkg.pr.new/@tscircuit/circuit-json-util@0d4d410e21a3138dcffbead4adaec5335ebe966d",
     "@tscircuit/props": "https://pkg.pr.new/@tscircuit/props@7e94c054cc3bd46aafe378226980c477a8a17063",
     "@tscircuit/checks": "https://pkg.pr.new/@tscircuit/checks@ab06d14f034b645bf0b49c77c38e33c4776b4660",
-    "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@97cb055140441ad6591fda4030965b9eb8a371cd"
+    "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@3fc33817475856c12c07d11d213f33642c41844f"
   }
 }
