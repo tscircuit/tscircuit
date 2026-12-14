@@ -9,7 +9,11 @@
     "type": "git",
     "url": "https://github.com/tscircuit/tscircuit"
   },
-  "files": ["dist", "cli.mjs", "globals.d.ts"],
+  "files": [
+    "dist",
+    "cli.mjs",
+    "globals.d.ts"
+  ],
   "scripts": {
     "build": "tsup-node && bun run copy-runframe-standalone && cp types/static-assets.d.ts dist/static-assets.d.ts && bun run add-global-types-reference",
     "add-global-types-reference": "echo '/// <reference path=\"../globals.d.ts\" />' | cat - dist/index.d.ts > dist/index.d.ts.tmp && mv dist/index.d.ts.tmp dist/index.d.ts",
@@ -51,11 +55,11 @@
     "@rollup/plugin-typescript": "^12.3.0",
     "@tscircuit/alphabet": "0.0.25",
     "@tscircuit/capacity-autorouter": "0.0.1179",
-    "@tscircuit/checks": "https://pkg.pr.new/@tscircuit/checks@ab06d14f034b645bf0b49c77c38e33c4776b4660",
-    "@tscircuit/circuit-json-util": "https://pkg.pr.new/@tscircuit/circuit-json-util@0d4d410e21a3138dcffbead4adaec5335ebe966d",
+    "@tscircuit/checks": "https://pkg.pr.new/@tscircuit/checks@3ceafe104470400b14d7ce310a1836c6ccb97129",
+    "@tscircuit/circuit-json-util": "https://pkg.pr.new/@tscircuit/circuit-json-util@fb4adda2754c4c8f650b6572f74ecd11678be42b",
     "@tscircuit/cli": "^0.1.2507",
     "@tscircuit/copper-pour-solver": "^0.0.74",
-    "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@3fc33817475856c12c07d11d213f33642c41844f",
+    "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@3452f58896fcbf260acaabb5128b09468f0cb120",
     "@tscircuit/create-fdm-enclosure": "0.0.6",
     "@tscircuit/eval": "^0.0.1896",
     "@tscircuit/fanout-solver": "0.0.108",
@@ -71,7 +75,7 @@
     "@tscircuit/miniflex": "^0.0.4",
     "@tscircuit/modelprinter": "^0.0.37",
     "@tscircuit/ngspice-spice-engine": "^0.0.30",
-    "@tscircuit/props": "https://pkg.pr.new/@tscircuit/props@7e94c054cc3bd46aafe378226980c477a8a17063",
+    "@tscircuit/props": "https://pkg.pr.new/@tscircuit/props@d76350225869b24bd5ec7bb8e1e0013b14ab220e",
     "@tscircuit/runframe": "^0.0.3396",
     "@tscircuit/schematic-match-adapt": "^0.0.18",
     "@tscircuit/simple-3d-svg": "^0.0.41",
@@ -81,7 +85,7 @@
     "calculate-cell-boundaries": "^0.0.25",
     "calculate-elbow": "^0.0.12",
     "calculate-packing": "^0.0.90",
-    "circuit-json": "https://pkg.pr.new/circuit-json@2cf3bda1907bcac7cfbb8979fb8c69e754ea48da",
+    "circuit-json": "https://pkg.pr.new/circuit-json@5c6d4f967d929d8278bbc11f2261c34bbb0ee9f6",
     "circuit-json-to-bpc": "^0.0.13",
     "circuit-json-to-connectivity-map": "0.0.38",
     "circuit-json-to-gltf": "^0.0.169",
@@ -120,10 +124,10 @@
     "zod": "^3.25.67"
   },
   "overrides": {
-    "circuit-json": "https://pkg.pr.new/circuit-json@2cf3bda1907bcac7cfbb8979fb8c69e754ea48da",
-    "@tscircuit/circuit-json-util": "https://pkg.pr.new/@tscircuit/circuit-json-util@0d4d410e21a3138dcffbead4adaec5335ebe966d",
-    "@tscircuit/props": "https://pkg.pr.new/@tscircuit/props@7e94c054cc3bd46aafe378226980c477a8a17063",
-    "@tscircuit/checks": "https://pkg.pr.new/@tscircuit/checks@ab06d14f034b645bf0b49c77c38e33c4776b4660",
-    "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@3fc33817475856c12c07d11d213f33642c41844f"
+    "circuit-json": "https://pkg.pr.new/circuit-json@5c6d4f967d929d8278bbc11f2261c34bbb0ee9f6",
+    "@tscircuit/circuit-json-util": "https://pkg.pr.new/@tscircuit/circuit-json-util@fb4adda2754c4c8f650b6572f74ecd11678be42b",
+    "@tscircuit/props": "https://pkg.pr.new/@tscircuit/props@d76350225869b24bd5ec7bb8e1e0013b14ab220e",
+    "@tscircuit/checks": "https://pkg.pr.new/@tscircuit/checks@3ceafe104470400b14d7ce310a1836c6ccb97129",
+    "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@3452f58896fcbf260acaabb5128b09468f0cb120"
   }
 }
