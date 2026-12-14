@@ -1,0 +1,20 @@
+name: PR library package preview
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun test tests/firmware-requirements.test.tsx
+      # Keep the CLI development install free of a CLI -> tscircuit -> CLI cycle.
+      - run: bun scripts/create-libonly-package.js
+      - run: cp package-libonly.json package.json
+      - run: bunx pkg-pr-new@0.0.37 publish --comment=off
