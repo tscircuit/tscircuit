@@ -3,7 +3,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
-  "version": "0.0.3363",
+  "version": "0.0.3364",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -57,7 +57,7 @@
     "@tscircuit/capacity-autorouter": "0.0.1179",
     "@tscircuit/checks": "https://pkg.pr.new/@tscircuit/checks@7d0e6889111cc83461b74dc9b6c09c4ef3772bdd",
     "@tscircuit/circuit-json-util": "https://pkg.pr.new/@tscircuit/circuit-json-util@0f4addcac1486df1e0260e086fd8b1bd276b7f68",
-    "@tscircuit/cli": "^0.1.2511",
+    "@tscircuit/cli": "^0.1.2512",
     "@tscircuit/copper-pour-solver": "^0.0.74",
     "@tscircuit/core": "https://pkg.pr.new/@tscircuit/core@0f8bb8b4b2b6c61bb9960398f3a8455b0076a6d8",
     "@tscircuit/create-fdm-enclosure": "0.0.6",
