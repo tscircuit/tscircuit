@@ -18,11 +18,23 @@ test("the public library checks existing decoupling intent and omitted parts", a
           VSS: { requiresGround: true },
         }}
       />
-      <capacitor name="C_REF" doNotPlace capacitance="1uF" connections={{ pin1: "U1.VREF", pin2: "U1.VSS" }} />
+      <capacitor
+        name="C_REF"
+        doNotPlace
+        capacitance="1uF"
+        connections={{ pin1: "U1.VREF", pin2: "U1.VSS" }}
+      />
     </board>,
   )
   await circuit.renderUntilSettled()
-  expect(circuit.getCircuitJson().find((element) => element.type === "source_component" && element.name === "C_REF")).toMatchObject({ do_not_place: true })
+  expect(
+    circuit
+      .getCircuitJson()
+      .find(
+        (element) =>
+          element.type === "source_component" && element.name === "C_REF",
+      ),
+  ).toMatchObject({ do_not_place: true })
   expect(
     circuit
       .getCircuitJson()
