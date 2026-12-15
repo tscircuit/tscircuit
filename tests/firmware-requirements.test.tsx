@@ -27,7 +27,7 @@ test("the published library retains firmware requirements and runs their checks"
     circuit
       .getCircuitJson()
       .filter(
-        (element) => element.type === "source_firmware_compatibility_error",
+        (element) => element.type === "source_firmware_compatibility_warning",
       ),
   ).toMatchObject([{ rule: "required_capacitor_missing" }])
 })
