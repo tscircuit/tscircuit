@@ -8,9 +8,11 @@ const dest = join(destDir, 'browser.min.js');
 const content = await readFile(src, 'utf-8');
 
 const workerPath = join(import.meta.dirname, '../dist/webworker.min.js');
-const workerJs = await readFile(workerPath, 'utf-8');
-const base64Worker = Buffer.from(workerJs).toString('base64');
-const workerBlobUrl = `URL.createObjectURL(new Blob([atob(\"${base64Worker}\")], { type: 'application/javascript' }))`;
+const base64Worker = (await readFile(workerPath)).toString('base64');
+// atob() returns one character per byte; a Blob would encode those characters
+// as UTF-8 again, corrupting the worker's non-ASCII source. Hand the Blob the
+// original bytes instead.
+const workerBlobUrl = `URL.createObjectURL(new Blob([(() => { const binary = atob(\"${base64Worker}\"); const bytes = new Uint8Array(binary.length); for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i); return bytes; })()], { type: 'application/javascript' }))`;
 
 // Replace the quoted placeholder (including the surrounding quotes) with the JS expression
 const modifiedContent = content.replace(
