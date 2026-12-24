@@ -37,6 +37,10 @@ jobs:
       - run: bun run build
       - run: git status
       - run: pver release --no-push-main
+      - name: Get package version
+        id: package-version
+        run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+
       - name: Publish libonly version
         run: |
           bun scripts/create-libonly-package.js
@@ -64,7 +68,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.TSCIRCUIT_BOT_GITHUB_TOKEN }}
 
-      - name: Trigger upstream repo updates
+      - name: Wait for the release on npm
+        if: env.UPSTREAM_REPOS && env.UPSTREAM_PACKAGES_TO_UPDATE
+        uses: tscircuit/plop/.github/actions/wait-for-npm@5dd9fe3adc60c7e4e2b00ebde364aaa8c6f7ef4b
+        with:
+          version: ${{ steps.package-version.outputs.version }}
+
+      - name: Trigger downstream updates
         if: env.UPSTREAM_REPOS && env.UPSTREAM_PACKAGES_TO_UPDATE
         run: |
           IFS=',' read -ra REPOS <<< "${{ env.UPSTREAM_REPOS }}"
