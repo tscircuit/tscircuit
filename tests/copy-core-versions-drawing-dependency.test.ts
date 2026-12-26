@@ -107,3 +107,68 @@ test("core's bundled and CLI-only tools do not block synchronization of shared r
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test("updates dependency entries in both dependencies and devDependencies without unsafe regex replacement or prefix churn", async () => {
+  const root = await mkdtemp(join(tmpdir(), "tscircuit-core-dependency-sync-"))
+  try {
+    await mkdir(join(root, "scripts"), { recursive: true })
+    await mkdir(join(root, "node_modules/@tscircuit/core"), { recursive: true })
+    await writeFile(
+      join(root, "scripts/copy-core-versions.ts"),
+      await readFile(
+        new URL("../scripts/copy-core-versions.ts", import.meta.url),
+      ),
+    )
+    await writeFile(
+      join(root, "package.json"),
+      JSON.stringify(
+        {
+          dependencies: {
+            "circuit-json": "^0.0.534",
+            "kicad-to-circuit-json": "^0.0.155",
+            "@tscircuit/manifold-2d": "^0.0.6",
+          },
+          devDependencies: {
+            "@tscircuit/manifold-2d": "^0.0.6",
+          },
+        },
+        null,
+        2,
+      ),
+    )
+    await writeFile(
+      join(root, "node_modules/@tscircuit/core/package.json"),
+      JSON.stringify({
+        dependencies: {
+          // Same semver with different prefix should not rewrite.
+          "circuit-json": "0.0.534",
+          // Non-semver spec should not overwrite a pinned schematic package.
+          "kicad-to-circuit-json": "github:tscircuit/kicad-to-circuit-json#main",
+        },
+        devDependencies: {
+          "@tscircuit/manifold-2d": "^0.0.8",
+        },
+      }),
+    )
+
+    const result = Bun.spawnSync(
+      [process.execPath, "scripts/copy-core-versions.ts"],
+      { cwd: root },
+    )
+    expect(result.exitCode).toBe(0)
+
+    const updated = JSON.parse(
+      await readFile(join(root, "package.json"), "utf8"),
+    )
+    expect(updated.dependencies).toEqual({
+      "circuit-json": "^0.0.534",
+      "kicad-to-circuit-json": "^0.0.155",
+      "@tscircuit/manifold-2d": "^0.0.8",
+    })
+    expect(updated.devDependencies).toEqual({
+      "@tscircuit/manifold-2d": "^0.0.8",
+    })
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})

@@ -89,14 +89,23 @@ const schematicPackages = new Set([
   "circuit-to-svg",
 ])
 
+const SEMVER_EXACT_RE =
+  /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/
+
+function parsePinnedSemver(spec: string): string | null {
+  const trimmed = spec.trim().replace(/^[~^]/, "")
+  return SEMVER_EXACT_RE.test(trimmed) ? trimmed : null
+}
+
 let modifiedDeps = false
 // Update dependencies to match core
 for (const [packageName, currentVersion] of Object.entries(currentDeps)) {
   if (packageName in coreDeps && coreDeps[packageName] !== currentVersion) {
     if (schematicPackages.has(packageName)) {
-      const corePin = coreDeps[packageName].replace(/^[~^]/, "")
-      const currentPin = String(currentVersion).replace(/^[~^]/, "")
-      if (Bun.semver.satisfies(corePin, `<${currentPin}`)) continue
+      const corePin = parsePinnedSemver(String(coreDeps[packageName]))
+      const currentPin = parsePinnedSemver(String(currentVersion))
+      if (!corePin || !currentPin) continue
+      if (Bun.semver.order(corePin, currentPin) <= 0) continue
     }
     console.log(
       `Updating ${packageName} from ${currentVersion} to ${coreDeps[packageName]}`,
@@ -131,15 +140,31 @@ if (missingDeps.length > 0) {
 }
 
 if (modifiedDeps) {
-  // Use regex to replace the dependencies in the package.json
   const packageJsonPath = join(import.meta.dirname, "../package.json")
-  let packageJson = await Bun.file(packageJsonPath).text()
-  for (const [packageName, version] of Object.entries(depsToUpdate)) {
-    const pattern = `"${packageName}":\\s*"${currentDeps[packageName].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"(,)?`
-    packageJson = packageJson.replace(
-      new RegExp(pattern),
-      `"${packageName}": "${version}"$1`,
-    )
+  const rawPackageJson = await Bun.file(packageJsonPath).text()
+  const trailingNewline = rawPackageJson.endsWith("\n") ? "\n" : ""
+  const parsedPackageJson = JSON.parse(rawPackageJson) as {
+    dependencies?: Record<string, string>
+    devDependencies?: Record<string, string>
   }
-  await Bun.write(packageJsonPath, packageJson)
+
+  for (const [packageName, version] of Object.entries(depsToUpdate)) {
+    if (
+      parsedPackageJson.dependencies &&
+      packageName in parsedPackageJson.dependencies
+    ) {
+      parsedPackageJson.dependencies[packageName] = String(version)
+    }
+    if (
+      parsedPackageJson.devDependencies &&
+      packageName in parsedPackageJson.devDependencies
+    ) {
+      parsedPackageJson.devDependencies[packageName] = String(version)
+    }
+  }
+
+  await Bun.write(
+    packageJsonPath,
+    `${JSON.stringify(parsedPackageJson, null, 2)}${trailingNewline}`,
+  )
 }
