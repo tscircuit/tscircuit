@@ -47,10 +47,19 @@ jobs:
       - name: Test tsci build in temporary directory
         run: |
           cd "$TEMP_DIR"
-          tsci build index.circuit.tsx --ignore-errors
+          tsci build index.circuit.tsx
 
       - name: Verify build output
         run: |
           cd "$TEMP_DIR"
           ls -la
           test -f index.circuit.tsx || (echo "index.circuit.tsx not found" && exit 1)
+          test -d dist || (echo "dist directory not found" && exit 1)
+          OUTPUT_FILES=$(find dist -type f -name "circuit.json" -size +0c)
+          if [ -z "$OUTPUT_FILES" ]; then
+            echo "No non-empty circuit.json build output found under dist/"
+            find dist -maxdepth 3 -ls
+            exit 1
+          fi
+          echo "Found build output:"
+          echo "$OUTPUT_FILES"
