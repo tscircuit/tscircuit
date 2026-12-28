@@ -5,11 +5,16 @@
 You can add tscircuit to an existing project, or manually initialize an npm project
 for usage with `tsci dev`. Here's what you do:
 
-1. Install `@tscircuit/react-fiber` and `@tscircuit/builder` (note: in the future you can just install `tscircuit`)
+1. Install `tscircuit`:
+
+   ```sh
+   npm install tscircuit
+   ```
+
 2. Add a `.npmrc` file with `@tsci:registry=https://registry.tscircuit.com/npm` (this will allow you to install
    packages from the tscircuit registry)
-3. Add `@tscircuit/react-fiber` to `tsconfig.json` inside `compilerOptions.types` (you can skip this if you just do
-   `import "@tscircuit/react-fiber"` to load types inside any entrypoint)
+3. Import the components you use from `tscircuit` in your entrypoint. The package ships its own types, so there is
+   nothing to add to `compilerOptions.types`.
 
 ## Advanced: Developing without `tsci dev`
 

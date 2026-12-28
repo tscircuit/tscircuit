@@ -1,16 +1,26 @@
 # How to Publish
 
-This is a placeholder article for how to publish to tscircuit.
+Packages are published to the tscircuit registry with `tsci push`. You need a
+package that was created with `tsci init` (or any project with a
+`tscircuit.config.json`), and you need to be signed in to the registry.
 
-That being said, it's not tooo complicated. If you have a package that
-was bootstrapped with `tsci init` or `tsci dev`, you should be able to
-just run `tsci publish`
+```sh
+tsci auth login
+tsci push
+```
 
-The registry only really allows you to create packages for your Github
-username, so try to name your package `@username/my-whatever`
+`tsci push` uploads the package and builds it in the cloud, so you don't need a
+local build step. Useful flags:
 
-Also you'll need to run `tsci auth` in order to publish. It's just a github
-login.
+- `tsci push --include-dist` uses your local `dist` directory as the build
+  instead of building in the cloud.
+- `tsci push --version-tag beta` publishes a non-`latest` version under that
+  tag.
+- `tsci push --no-compress` uploads project files individually instead of one
+  compressed archive.
 
-Good luck! Star this repo to show me someone is looking at this if you want
-more fleshed out guides!
+The registry only lets you create packages under your own GitHub username, so
+name your package `@username/my-package`.
+
+The maintained, up-to-date guide lives at
+[docs.tscircuit.com](https://docs.tscircuit.com/).
