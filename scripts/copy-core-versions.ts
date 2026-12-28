@@ -96,7 +96,10 @@ for (const [packageName, currentVersion] of Object.entries(currentDeps)) {
     if (schematicPackages.has(packageName)) {
       const corePin = coreDeps[packageName].replace(/^[~^]/, "")
       const currentPin = String(currentVersion).replace(/^[~^]/, "")
-      if (Bun.semver.satisfies(corePin, `<${currentPin}`)) continue
+      // Compare the two pins directly. A "<" range test is fragile for
+      // prerelease and build-metadata versions; order() compares them as
+      // semver, and -1 means core's pin is older than what we already ship.
+      if (Bun.semver.order(corePin, currentPin) === -1) continue
     }
     console.log(
       `Updating ${packageName} from ${currentVersion} to ${coreDeps[packageName]}`,
@@ -131,15 +134,23 @@ if (missingDeps.length > 0) {
 }
 
 if (modifiedDeps) {
-  // Use regex to replace the dependencies in the package.json
   const packageJsonPath = join(import.meta.dirname, "../package.json")
-  let packageJson = await Bun.file(packageJsonPath).text()
+  const packageJson = JSON.parse(await Bun.file(packageJsonPath).text())
+
+  // Edit the parsed package.json instead of its raw text. A text replace only
+  // hits the first match, so a package listed in both dependencies and
+  // devDependencies would have one section left stale, and a version or package
+  // name containing "$" or a regex character could corrupt the file.
   for (const [packageName, version] of Object.entries(depsToUpdate)) {
-    const pattern = `"${packageName}":\\s*"${currentDeps[packageName].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"(,)?`
-    packageJson = packageJson.replace(
-      new RegExp(pattern),
-      `"${packageName}": "${version}"$1`,
-    )
+    for (const section of ["dependencies", "devDependencies"] as const) {
+      const sectionDeps = packageJson[section]
+      // Only touch the entries that actually held the version we compared
+      // against, so a section pinned to something else keeps its pin.
+      if (sectionDeps?.[packageName] === currentDeps[packageName]) {
+        sectionDeps[packageName] = version
+      }
+    }
   }
-  await Bun.write(packageJsonPath, packageJson)
+
+  await Bun.write(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`)
 }
