@@ -1,5 +1,7 @@
 # tscircuit - React for Circuits
 
+**Read this in other languages:** [العربية](./README.ar.md)
+
 **Design circuit boards with TypeScript and React.**
 
 tscircuit is an open-source electronics design tool. Describe components and connections in code, preview your schematic and PCB in 2D and 3D, and export manufacturing files to order real boards.
