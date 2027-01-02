@@ -1,15 +1,29 @@
 # Manual Installation
 
-## Recommended: Configure project for usage with `tsci dev`
+## Recommended: use the `tsci` CLI
 
-You can add tscircuit to an existing project, or manually initialize an npm project
-for usage with `tsci dev`. Here's what you do:
+The `tscircuit` package ships the `tsci` CLI. Install it globally:
 
-1. Install `@tscircuit/react-fiber` and `@tscircuit/builder` (note: in the future you can just install `tscircuit`)
-2. Add a `.npmrc` file with `@tsci:registry=https://registry.tscircuit.com/npm` (this will allow you to install
-   packages from the tscircuit registry)
-3. Add `@tscircuit/react-fiber` to `tsconfig.json` inside `compilerOptions.types` (you can skip this if you just do
-   `import "@tscircuit/react-fiber"` to load types inside any entrypoint)
+```bash
+npm install -g tscircuit
+```
+
+Then bootstrap a project (or run the same commands in an existing one):
+
+```bash
+tsci init
+tsci dev
+```
+
+`tsci init` generates `package.json`, `tsconfig.json`, a `.npmrc` for the tscircuit registry, and an `index.tsx` entrypoint; `tsci dev` starts the development server.
+
+If you need to install packages from the tscircuit registry in an existing project, add a `.npmrc` file:
+
+```ini
+@tsci:registry=https://registry.tscircuit.com/npm
+```
+
+See the [CLI quickstart](https://docs.tscircuit.com/intro/quickstart-cli) for the full, maintained setup guide.
 
 ## Advanced: Developing without `tsci dev`
 
