@@ -107,3 +107,118 @@ test("core's bundled and CLI-only tools do not block synchronization of shared r
     await rm(root, { recursive: true, force: true })
   }
 })
+
+const createSyncSandbox = async (
+  currentManifest: unknown,
+  coreManifest: unknown,
+) => {
+  const root = await mkdtemp(join(tmpdir(), "tscircuit-core-dependency-sync-"))
+  await mkdir(join(root, "scripts"), { recursive: true })
+  await mkdir(join(root, "node_modules/@tscircuit/core"), { recursive: true })
+  await writeFile(
+    join(root, "scripts/copy-core-versions.ts"),
+    await readFile(new URL("../scripts/copy-core-versions.ts", import.meta.url)),
+  )
+  await writeFile(join(root, "package.json"), JSON.stringify(currentManifest))
+  await writeFile(
+    join(root, "node_modules/@tscircuit/core/package.json"),
+    JSON.stringify(coreManifest),
+  )
+  return {
+    run: () =>
+      Bun.spawnSync([process.execPath, "scripts/copy-core-versions.ts"], {
+        cwd: root,
+      }),
+    readManifest: async () =>
+      JSON.parse(await readFile(join(root, "package.json"), "utf8")),
+    cleanup: () => rm(root, { recursive: true, force: true }),
+  }
+}
+
+test("a package pinned in both dependency sections is updated in both", async () => {
+  const sandbox = await createSyncSandbox(
+    {
+      dependencies: {
+        "shared-dep": "^1.0.0",
+        "differing-dep": "^1.0.0",
+      },
+      devDependencies: {
+        "shared-dep": "^1.0.0",
+        "differing-dep": "^0.9.0",
+      },
+    },
+    {
+      dependencies: {
+        "shared-dep": "^1.1.0",
+        "differing-dep": "^1.1.0",
+      },
+    },
+  )
+  try {
+    const result = sandbox.run()
+    expect(result.exitCode).toBe(0)
+    const updated = await sandbox.readManifest()
+    expect(updated.dependencies).toEqual({
+      "shared-dep": "^1.1.0",
+      "differing-dep": "^1.1.0",
+    })
+    // The devDependencies entry that held the compared version is updated
+    // too, while a section pinned to something else keeps its pin.
+    expect(updated.devDependencies).toEqual({
+      "shared-dep": "^1.1.0",
+      "differing-dep": "^0.9.0",
+    })
+  } finally {
+    await sandbox.cleanup()
+  }
+})
+
+test("version specs containing replacement sequences are not corrupted", async () => {
+  const sandbox = await createSyncSandbox(
+    { dependencies: { "spec-dep": "1.0.0" } },
+    { dependencies: { "spec-dep": "$&spec" } },
+  )
+  try {
+    const result = sandbox.run()
+    expect(result.exitCode).toBe(0)
+    const updated = await sandbox.readManifest()
+    expect(updated.dependencies["spec-dep"]).toBe("$&spec")
+  } finally {
+    await sandbox.cleanup()
+  }
+})
+
+test("schematic package pins: equal versions keep their prefix and non-semver pins do not crash", async () => {
+  const sandbox = await createSyncSandbox(
+    {
+      dependencies: {
+        "circuit-json": "^0.0.574",
+        "circuit-to-svg": "^0.0.474",
+        "kicad-to-circuit-json": "1.0.0",
+      },
+    },
+    {
+      dependencies: {
+        "circuit-json": "0.0.574",
+        "circuit-to-svg": "^0.0.473",
+        "kicad-to-circuit-json":
+          "github:tscircuit/kicad-to-circuit-json#abc123",
+      },
+    },
+  )
+  try {
+    const result = sandbox.run()
+    expect(result.exitCode).toBe(0)
+    const updated = await sandbox.readManifest()
+    // Equal versions written with different prefixes are not an update.
+    expect(updated.dependencies["circuit-json"]).toBe("^0.0.574")
+    // A core pin that is not newer than ours is kept.
+    expect(updated.dependencies["circuit-to-svg"]).toBe("^0.0.474")
+    // Non-semver pins are incomparable: the update still goes through.
+    expect(updated.dependencies["kicad-to-circuit-json"]).toBe(
+      "github:tscircuit/kicad-to-circuit-json#abc123",
+    )
+  } finally {
+    await sandbox.cleanup()
+  }
+})

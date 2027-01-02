@@ -89,14 +89,29 @@ const schematicPackages = new Set([
   "circuit-to-svg",
 ])
 
+const stripPinPrefix = (version: string) => version.replace(/^[~^]/, "")
+
+/** Bun.semver.order throws when a pin is not a plain semver version. */
+const comparePins = (pinA: string, pinB: string): number | null => {
+  try {
+    return Bun.semver.order(pinA, pinB)
+  } catch {
+    return null
+  }
+}
+
 let modifiedDeps = false
 // Update dependencies to match core
 for (const [packageName, currentVersion] of Object.entries(currentDeps)) {
   if (packageName in coreDeps && coreDeps[packageName] !== currentVersion) {
     if (schematicPackages.has(packageName)) {
-      const corePin = coreDeps[packageName].replace(/^[~^]/, "")
-      const currentPin = String(currentVersion).replace(/^[~^]/, "")
-      if (Bun.semver.satisfies(corePin, `<${currentPin}`)) continue
+      const corePin = stripPinPrefix(String(coreDeps[packageName]))
+      const currentPin = stripPinPrefix(String(currentVersion))
+      const pinOrder = comparePins(corePin, currentPin)
+      // Keep our pin unless core's is strictly newer: equal versions written
+      // with different prefixes are not an update, and pins that are not
+      // plain semver versions fall through to the update below.
+      if (pinOrder !== null && pinOrder <= 0) continue
     }
     console.log(
       `Updating ${packageName} from ${currentVersion} to ${coreDeps[packageName]}`,
@@ -131,15 +146,22 @@ if (missingDeps.length > 0) {
 }
 
 if (modifiedDeps) {
-  // Use regex to replace the dependencies in the package.json
   const packageJsonPath = join(import.meta.dirname, "../package.json")
-  let packageJson = await Bun.file(packageJsonPath).text()
+  const packageJson = await Bun.file(packageJsonPath).json()
   for (const [packageName, version] of Object.entries(depsToUpdate)) {
-    const pattern = `"${packageName}":\\s*"${currentDeps[packageName].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"(,)?`
-    packageJson = packageJson.replace(
-      new RegExp(pattern),
-      `"${packageName}": "${version}"$1`,
-    )
+    // Update every section entry that still holds the version we compared
+    // against, so a package pinned in both `dependencies` and
+    // `devDependencies` is updated in both.
+    for (const section of ["dependencies", "devDependencies"] as const) {
+      const sectionDeps = packageJson[section]
+      if (
+        sectionDeps &&
+        packageName in sectionDeps &&
+        sectionDeps[packageName] === currentDeps[packageName]
+      ) {
+        sectionDeps[packageName] = version
+      }
+    }
   }
-  await Bun.write(packageJsonPath, packageJson)
+  await Bun.write(packageJsonPath, JSON.stringify(packageJson, null, 2) + "\n")
 }
